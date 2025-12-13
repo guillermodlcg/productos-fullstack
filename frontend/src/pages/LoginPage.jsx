@@ -104,7 +104,7 @@ function LoginPage() {
                         </span>
                     </Tooltip>
                     <ReCaptcha
-                        sitekey="6Ld4tCosAAAAAIYLp6i1DHaK-xFwT6oZUsfJmR_N"
+                        sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
                         onChange={ (value)=>setCaptchaValue(value)}
                         aria-hidden="false"
                         />
