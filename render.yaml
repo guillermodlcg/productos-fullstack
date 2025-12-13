@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: docproducts-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        fromDatabase:
+          name: docproducts-db
+          property: connectionString
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: TOKEN_SECRET
+        generateValue: true
+
+  - type: web
+    name: docproducts-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: docproducts-backend
+          property: host
+
+databases:
+  - name: docproducts-db
+    databaseName: docproducts
+    user: docproducts_user
